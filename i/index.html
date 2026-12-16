@@ -66,6 +66,7 @@ ol li+li{margin-top:10px}
   <p class="code" id="code">—</p>
   <a class="btn primary" id="open" href="#" data-i18n="open">Открыть в Нютаге</a>
   <button class="btn ghost" id="copy" type="button" data-i18n="copy">Скопировать код</button>
+  <p class="note hidden" id="not-installed" style="margin:12px 0 0" data-i18n="notinst">Код скопирован. Если Нютаг не открылся, сначала установите его кнопкой ниже, а при регистрации вставьте код в поле «Код приглашения».</p>
 </section>
 
 <section class="card hidden" id="no-code">
@@ -74,16 +75,17 @@ ol li+li{margin-top:10px}
 
 <section class="card">
   <p class="label" data-i18n="install">Установить</p>
-  <a class="btn primary" href="https://play.google.com/store/apps/details?id=chat.nyutag.messenger">Android: Google Play</a>
+  <a class="btn primary" id="gplay" href="https://play.google.com/store/apps/details?id=chat.nyutag.messenger">Android: Google Play</a>
   <a class="btn ghost" href="https://testflight.apple.com/join/2wE3tdSv">iPhone: TestFlight</a>
 </section>
 
 <section class="card">
   <ol>
     <li data-i18n="s1">Установите Нютаг: кнопки выше.</li>
-    <li data-i18n="s2">Откройте приложение, выберите «У меня есть приглашение» и введите код. Или нажмите «Открыть в Нютаге»: код подставится сам.</li>
-    <li data-i18n="s3">Укажите имя и e-mail, придумайте пароль. Номер телефона по желанию.</li>
+    <li data-i18n="s2">Откройте приложение, нажмите «Зарегистрироваться» и вставьте код в поле «Код приглашения». Если Нютаг уже стоит, можно нажать «Открыть в Нютаге»: код подставится сам.</li>
+    <li data-i18n="s3">Укажите имя, телефон и e-mail, придумайте пароль.</li>
   </ol>
+  <p class="note" style="margin:8px 0 0" data-i18n="late">Уже зарегистрировались без кода? Отправьте код в чат «Администратор Нютага» в приложении, он засчитается.</p>
 </section>
 
 <p class="note" data-i18n="note">Если код не подошёл, попросите новый у того, кто вас позвал.</p>
@@ -95,13 +97,17 @@ var L = {
   ru: {title: "Вас пригласили в Нютаг", lead: "Сообщения и звонки без VPN. Личные чаты шифруются на ваших устройствах. Есть бурятский язык.", label: "Код приглашения", open: "Открыть в Нютаге", copy: "Скопировать код", copied: "Скопировано", install: "Установить",
     nocode: "В ссылке нет кода. Попросите новое приглашение у знакомого, который уже в Нютаге.",
     s1: "Установите Нютаг: кнопки выше.",
-    s2: "Откройте приложение, выберите «У меня есть приглашение» и введите код. Или нажмите «Открыть в Нютаге»: код подставится сам.",
-    s3: "Укажите имя и e-mail, придумайте пароль. Номер телефона по желанию.", note: "Если код не подошёл, попросите новый у того, кто вас позвал."},
+    s2: "Откройте приложение, нажмите «Зарегистрироваться» и вставьте код в поле «Код приглашения». Если Нютаг уже стоит, можно нажать «Открыть в Нютаге»: код подставится сам.",
+    s3: "Укажите имя, телефон и e-mail, придумайте пароль.",
+    notinst: "Код скопирован. Если Нютаг не открылся, сначала установите его кнопкой ниже, а при регистрации вставьте код в поле «Код приглашения».",
+    late: "Уже зарегистрировались без кода? Отправьте код в чат «Администратор Нютага» в приложении, он засчитается.", note: "Если код не подошёл, попросите новый у того, кто вас позвал."},
   bxr: {title: "Таниие Нютагта уриба", lead: "Бэшэг, дуудалга VPN-гүй ябана. Хубиин харилсаан таны утаһан дээрэ шифрлэгдэнэ. Буряад хэлэн бии.", label: "Урилгын код", open: "Нютагта нээхэ", copy: "Код хуулаха", copied: "Хуулагдаба", install: "Табиха",
     nocode: "Холбоосто код үгы. Нютагта байһан танилһаа шэнэ урилга гуйгты.",
     s1: "Нютаг табигты: дээрэхи товчонууд.",
-    s2: "Аппликациие нээгээд, «Намда урилга бии» шэлэжэ, код оруулагты. Али «Нютагта нээхэ» дарагты: код өөрөө орохо.",
-    s3: "Нэрэ, e-mail оруулагты, нюуса үгэ зохёогты. Утаһанай дугаар дураараа.", note: "Код таараагүй һаа, таниие уриһан хүнһөө шэнэ код гуйгты."}
+    s2: "Аппликациие нээгээд, «Бүртхүүлхэ» дарагты, «Урилгын код» гэһэн мүрдэ код оруулагты. Нютаг табигдаһан һаа, «Нютагта нээхэ» дарагты: код өөрөө орохо.",
+    s3: "Нэрэ, утаһанай дугаар, e-mail оруулагты, нюуса үгэ зохёогты.",
+    notinst: "Код хуулагдаба. Нютаг нээгдээгүй һаа, түрүүн доорохи товчоор табигты, бүртхүүлхэдээ «Урилгын код» гэһэн мүрдэ код оруулагты.",
+    late: "Кодгүйгөөр бүртхүүлээ һаа, «Нютагай Администратор» чат руу код эльгээгты.", note: "Код таараагүй һаа, таниие уриһан хүнһөө шэнэ код гуйгты."}
 };
 var T = L.ru;
 function setLang(lang) {
@@ -128,7 +134,25 @@ function setLang(lang) {
   }
   var code = raw.slice(0, 4) + "-" + raw.slice(4);
   document.getElementById("code").textContent = code;
-  document.getElementById("open").href = "nyutag://invite/" + code;
+  var app = "nyutag://invite/" + code;
+  var play = "https://play.google.com/store/apps/details?id=chat.nyutag.messenger&referrer=" + encodeURIComponent("nyutag_invite=" + raw);
+  var android = /android/i.test(navigator.userAgent);
+  document.getElementById("gplay").href = play;
+  var open = document.getElementById("open");
+  // 16.12: без установленного приложения кнопка молчала. Теперь код сразу копируется; на Android intent:// с запасным
+  // переходом в Google Play (код уходит в Install Referrer и подставится после установки), на iPhone — подсказка через 1,5 с.
+  open.href = android ? "intent://invite/" + code + "#Intent;scheme=nyutag;package=chat.nyutag.messenger;S.browser_fallback_url="
+    + encodeURIComponent(play) + ";end" : app;
+  open.addEventListener("click", function () {
+    try { navigator.clipboard.writeText(code); } catch (e) {}
+    var left = false;
+    function gone() { if (document.hidden) left = true; }
+    document.addEventListener("visibilitychange", gone);
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", gone);
+      if (!left && !document.hidden) document.getElementById("not-installed").classList.remove("hidden");
+    }, 1500);
+  });
   var copy = document.getElementById("copy");
   copy.addEventListener("click", function () {
     function done() { copy.textContent = T.copied; setTimeout(function () { copy.textContent = T.copy; }, 2000); }
